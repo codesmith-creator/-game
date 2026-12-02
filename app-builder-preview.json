@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Voxa",
+      "hasCanvas": false,
+      "bodyTextLen": 24,
+      "bodyTextHash": "25c4187bccaeab8fb7be77e1afdcce184f9671b45cb60334a33e7cdca001eafd",
+      "bodyTextPrefix": "Voxa Loading your chats…",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Voxa",
+      "hasCanvas": false,
+      "bodyTextLen": 236,
+      "bodyTextHash": "03f76b5bca81a0bd365c2066bad6dc24d42bb6883ee7ddfa8db5b07dd10b09d4",
+      "bodyTextPrefix": "Voxa Voxa Private messages, group chats, calls, and voice notes ",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
