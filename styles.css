@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b141a;
+  --color-surface: #111b21;
+  --color-elevated: #202c33;
+  --color-header: #202c33;
+  --color-fg: #e9edef;
+  --color-muted: #8696a0;
+  --color-subtle: #667781;
+  --color-primary: #00a884;
+  --color-primary-fg: #111b21;
+  --color-primary-hover: #06cf9c;
+  --color-bubble-out: #005c4b;
+  --color-bubble-in: #202c33;
+  --color-danger: #f15c6d;
+  --color-border: #2a3942;
+  --color-unread: #00a884;
+  --color-ring: #00a884;
+  --color-wallpaper: #0b141a;
+
+  --font-sans: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-bubble: 0 1px 0.5px rgba(11, 20, 26, 0.4);
+  --shadow-panel: 0 2px 8px rgba(11, 20, 26, 0.45);
+}
+
+[data-theme="light"] {
+  --color-bg: #efeae2;
+  --color-surface: #ffffff;
+  --color-elevated: #f0f2f5;
+  --color-header: #f0f2f5;
+  --color-fg: #111b21;
+  --color-muted: #667781;
+  --color-subtle: #8696a0;
+  --color-primary: #008069;
+  --color-primary-fg: #ffffff;
+  --color-primary-hover: #017561;
+  --color-bubble-out: #d9fdd3;
+  --color-bubble-in: #ffffff;
+  --color-danger: #e53e3e;
+  --color-border: #d1d7db;
+  --color-unread: #25d366;
+  --color-ring: #008069;
+  --color-wallpaper: #e5ddd5;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #app {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--color-fg) 18%, transparent) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.chat-wallpaper {
+  background-color: var(--color-wallpaper);
+  background-image:
+    radial-gradient(circle at 12% 18%, color-mix(in oklab, var(--color-primary) 7%, transparent) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 64%, color-mix(in oklab, var(--color-fg) 5%, transparent) 0 1px, transparent 1.5px);
+  background-size: 28px 28px, 36px 36px;
+}
+
+.bubble-out {
+  background: var(--color-bubble-out);
+  color: var(--color-fg);
+  border-radius: 12px 12px 4px 12px;
+  box-shadow: var(--shadow-bubble);
+}
+
+[data-theme="light"] .bubble-out {
+  color: #111b21;
+}
+
+.bubble-in {
+  background: var(--color-bubble-in);
+  color: var(--color-fg);
+  border-radius: 12px 12px 12px 4px;
+  box-shadow: var(--shadow-bubble);
+}
+
+.stagger-in > * {
+  animation: rise-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger-in > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 160ms; }
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+.field {
+  width: 100%;
+  height: 2.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-elevated);
+  color: var(--color-fg);
+  padding: 0 0.75rem;
+  outline: none;
+}
+
+.field:focus {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+textarea.field {
+  height: auto;
+  padding: 0.75rem;
+  line-height: 1.5;
+}
